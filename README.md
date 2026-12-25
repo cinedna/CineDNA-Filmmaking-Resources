@@ -29,7 +29,7 @@ Computer keyboard → Virtual Controller (MIDI) → piano or SkyWaves (instrumen
 6. If you plan to use WASAPI Exclusive, check that Windows permits applications to take exclusive control.
 7. Click Test to confirm the device makes sound, then Apply/OK. If Windows already shows the correct format, leave it alone.
 
-![Windows speaker settings](screenshots/01-windows-speakers.webp)
+![Windows speaker settings](01-windows-speakers.webp)
 *Our Windows device was already correctly set to 24-bit, 48 kHz. No change was necessary.*
 
 ## 3. Configure Sonar audio and verify the buffer
@@ -39,17 +39,17 @@ Computer keyboard → Virtual Controller (MIDI) → piano or SkyWaves (instrumen
 3. Go to Audio → Driver Settings. Set Playback Timing Master to the same audio output. Set Default Sample Rate to 48000 Hz for film work.
 4. Apply, close Preferences and create a new blank project. Reopen Driver Settings and check the **actual buffer size in samples**, not just the default rate.
 
-![Sonar audio device selection](screenshots/02-audio-devices.webp)
+![Sonar audio device selection](02-audio-devices.webp)
 *Initial settings: WASAPI Shared, Realtek output and an enabled microphone. The microphone was later disabled for the MIDI-only test.*
 
-![Initial 441-sample buffer](screenshots/03-driver-initial.webp)
+![Initial 441-sample buffer](03-driver-initial.webp)
 *Problem configuration: 44.1 kHz at 10 ms, resulting in 441 samples.*
 
 ### If Sampleson displays a buffer error
 
 Our SkyWaves instance reported that the audio buffer must be a multiple of 8. At 44,100 Hz and 10 ms, Sonar was using 441 samples, which fails this requirement.
 
-![SkyWaves buffer error](screenshots/04-buffer-error.webp)
+![SkyWaves buffer error](04-buffer-error.webp)
 *The actual plug-in error in our session.*
 
 Compatible examples: 128, 256, 480, 512 and 1024 samples. At exactly 10 ms, 48,000 Hz corresponds to 480 samples, which is divisible by 8. However, the driver decides what buffer sizes are available; setting a default rate does not guarantee that buffer size.
@@ -68,10 +68,10 @@ Compatible examples: 128, 256, 480, 512 and 1024 samples. At exactly 10 ms, 48,0
 7. If your hardware offers buffer control, choose a multiple of 8 (256 or 512 is a good starting example). If you have an audio interface with a native ASIO driver, select that driver instead and configure its buffer using its control panel.
 8. If it still fails, consult the audio device or plug-in support team rather than repeatedly changing unrelated settings. Keep a record of the driver, sample rate and reported buffer.
 
-![Changed default, unchanged buffer](screenshots/05-rate-not-applied.webp)
+![Changed default, unchanged buffer](05-rate-not-applied.webp)
 *The default was changed to 48 kHz but the actual buffer remained 441 samples. This was NOT a working configuration.*
 
-![Rate reverted](screenshots/06-rate-reverted.webp)
+![Rate reverted](06-rate-reverted.webp)
 *The rate later reverted to 44.1 kHz with the microphone still selected. After closing the project, disabling the unused input, resetting the rate and starting fresh, SkyWaves produced sound. We cannot prove which individual change solved it; the final driver mode and buffer were not independently captured.*
 
 ## 4. Find missing VST plug-ins
@@ -88,7 +88,7 @@ Compatible examples: 128, 256, 480, 512 and 1024 samples. At exactly 10 ms, 48,0
 4. Add the correct missing folder if necessary. On our system Aeronaut was at `C:\Program Files\Common Files\VST3\Aeronaut.vst3` and the path was already included.
 5. Click Scan and wait for completion. Avoid launching several scans at once.
 
-![VST preferences](screenshots/07-vst-settings.webp)
+![VST preferences](07-vst-settings.webp)
 *Scan paths and controls. Sandbox is shown enabled here; leave it enabled normally, but see the hung-scan workaround below.*
 
 ### Confirm registration and category
@@ -100,14 +100,14 @@ Compatible examples: 128, 256, 480, 512 and 1024 samples. At exactly 10 ms, 48,0
 5. In the Browser (B), select Plugins and choose Instruments or FX as appropriate. Clear any search filter. If available, try a standard layout sorted by manufacturer or type instead of a restricted custom layout. Insert → Soft Synth is another route for instruments.
 6. If only BandLab instruments are visible, the third-party scan may be incomplete, even if the folders are correct.
 
-![Aeronaut correctly classified](screenshots/08-plugin-category.webp)
+![Aeronaut correctly classified](08-plugin-category.webp)
 *Aeronaut was correctly registered as an audio effect from the beginning.*
 
 ### If the scan is already running, frozen or incomplete
 
 Our symptoms: only BandLab instruments appeared; Plug-in Properties reported that a scan was already running; a full rescan appeared stuck on Fabric Electric Piano.
 
-![Scan already running error](screenshots/09-scan-running.webp)
+![Scan already running error](09-scan-running.webp)
 *The error encountered when trying to open Plug-in Properties.*
 
 1. A full scan may take minutes. Give it time while the plug-in name, CPU/disk activity or scan progress is changing. There is no fixed timeout.
@@ -121,7 +121,7 @@ Our symptoms: only BandLab instruments appeared; Plug-in Properties reported tha
 9. If one plug-in still hangs, check its authorization or update/reinstall it via the vendor. If appropriate, temporarily move its VST file/bundle out of the scanned folder (do not delete it), then test scanning the remainder. Restore the file before using it. This isolation step was suggested but was not needed in our session.
 10. If support requests it, enable Generate Scan Log; the log is located at `%APPDATA%\Cakewalk\Logs\VstScan.log`. Share only relevant details and remove private paths from public posts.
 
-![Inactive scanner processes](screenshots/10-task-manager.webp)
+![Inactive scanner processes](10-task-manager.webp)
 *Task Manager during the apparent Fabric Electric Piano stall. Both scan processes had little or no activity.*
 
 ## 5. Load a real instrument and use your computer keyboard
@@ -137,7 +137,7 @@ Our symptoms: only BandLab instruments appeared; Plug-in Properties reported tha
 9. Arm the instrument track (red Record Arm), start recording with the transport Record button, focus the controller, perform a short test, then stop and play the MIDI clip back. Use the instrument track's meter and Master meter to confirm signal.
 10. Disarm the track when not recording. MIDI is note/performance data, not sound itself; the instrument generates the actual audio.
 
-![Virtual controller and track controls](screenshots/11-virtual-keyboard.webp)
+![Virtual controller and track controls](11-virtual-keyboard.webp)
 *The virtual controller, red record arm and blue automatic input echo are visible in this earlier screenshot. Ignore the incorrectly named Aeronaut instrument track: use a real instrument here.*
 
 ### If you can record MIDI but cannot hear it
@@ -159,10 +159,10 @@ Our symptoms: only BandLab instruments appeared; Plug-in Properties reported tha
 5. Open Aeronaut. Play or replay your instrument and experiment with its main transformation control and decay. Use Freeze/Eternize and the parallel looper if desired. Check the input and output, FX enable/bypass and mix controls; start with reasonable levels.
 6. Compare the same performance with Aeronaut bypassed and enabled. Avoid clipping the Master. If the effect remains silent, bypass it first to verify dry sound.
 
-![Aeronaut plug-in properties](screenshots/12-aeronaut-properties.webp)
+![Aeronaut plug-in properties](12-aeronaut-properties.webp)
 *Correct classification: Configure as synth unchecked. Do not change unrelated options.*
 
-![Aeronaut interface](screenshots/13-aeronaut-ui.webp)
+![Aeronaut interface](13-aeronaut-ui.webp)
 *The effect processes incoming audio; its interface shows input/output, decay, Eternize and the parallel looper. This screenshot was taken during diagnosis, not as proof of the final routing.*
 
 ## 7. Import the film and record to picture
