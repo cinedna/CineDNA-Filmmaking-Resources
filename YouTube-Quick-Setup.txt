@@ -1,0 +1,22 @@
+CAKEWALK SONAR CINEMATIC SCORING — QUICK SETUP
+Cinematic DNA Lab
+
+Signal chain: computer keyboard → virtual instrument → Aeronaut audio FX → Master → speakers. Aeronaut is a spectral audio effect, NOT a MIDI instrument.
+
+1. Windows: Win+R → mmsys.cpl → Playback → your speakers → Properties → Advanced. Use 48,000 Hz if supported (24-bit preferred).
+2. Sonar: P → Audio → Devices. Choose your real output, start with WASAPI Shared (or the native ASIO driver for your interface). Audio → Driver Settings: verify Playback Timing Master, 48 kHz project rate and actual buffer size.
+3. Sampleson buffer error? The buffer must be a multiple of 8. 441 samples fails; 480, 256 or 512 are examples that work with the requirement. If stuck at 441, save/close the project, try WASAPI Exclusive, disable unused microphone inputs, set the default rate to 48 kHz, and create a fresh empty project. Check the actual buffer before loading instruments.
+4. Missing VSTs? P → File → VST Settings: confirm the scan path (usually C:\Program Files\Common Files\VST3). Scan. Check Utilities → Cakewalk Plug-in Manager for enabled/excluded effects or instruments.
+5. Scan hung? Check for hidden activation prompts. Cancel, close Sonar and end leftover Cakewalk VST Scan processes in Task Manager. Set Manual Scan; rescan failed plug-ins. Reset/rebuild only if needed. If scanning still hangs, temporarily disable Scan in Sandbox and scan trusted plug-ins; this fixed our incomplete scan. Save first: disabling sandbox can expose Sonar to crashes.
+6. Browser (B) → Plugins → Instruments: insert a piano or other real instrument as a Simple Instrument Track. Input = Virtual Controller/Omni; Output = Master; Input Echo on.
+7. Alt+0 (zero) opens the computer keyboard. Focus its window and play. Arm the instrument track and record a quick MIDI test.
+8. Add Aeronaut from Plugins → FX to the instrument's audio FX bin. In Plug-in Properties, leave Configure as synth OFF. Test the dry signal and then enable Aeronaut.
+9. File → Import → Video; Views → Video (Alt+Shift+2). Import reference audio if desired. Arm your instrument track, start recording and play while watching the video.
+10. Mute reference audio, export a 48 kHz/24-bit stereo WAV over the full picture range, and align it in Resolve. Render/capture any live freeze or looping effects if necessary and check the export.
+
+Full illustrated guide: [ADD GITHUB LINK AFTER PUBLISHING]
+
+Sonar: https://www.cakewalk.com/sonar
+Aeronaut: https://sampleson.com/aeronaut.html
+
+These fixes worked in our troubleshooting session; driver settings can differ.
